@@ -82,111 +82,6 @@
       border-radius: 6px;
     }
 
-    /* AUTENTICAÇÃO */
-
-    #authScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #0f172a, #1e40af);
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 420px;
-      background: white;
-      border-radius: 16px;
-      padding: 35px;
-      box-shadow: 0 20px 50px #0003;
-    }
-
-    .auth-logo {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .auth-logo h1 {
-      color: var(--primary);
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .auth-logo p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .auth-card h2 {
-      margin-bottom: 20px;
-      font-size: 21px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      background: white;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      border-color: var(--primary);
-    }
-
-    .auth-card .btn {
-      width: 100%;
-      margin-top: 5px;
-    }
-
-    .auth-switch {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .auth-switch button {
-      background: none;
-      color: var(--primary);
-      font-weight: bold;
-    }
-
-    .message {
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 15px;
-      display: none;
-    }
-
-    .message.error {
-      display: block;
-      color: #991b1b;
-      background: #fee2e2;
-    }
-
-    .message.success {
-      display: block;
-      color: #166534;
-      background: #dcfce7;
-    }
-
     /* APLICAÇÃO */
 
     #appScreen {
@@ -240,23 +135,6 @@
     .nav-button.active {
       background: #263449;
       color: white;
-    }
-
-    .sidebar-user {
-      border-top: 1px solid #334155;
-      margin-top: 35px;
-      padding: 20px 12px 0;
-    }
-
-    .sidebar-user strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 5px;
-      word-break: break-word;
-    }
-
-    .sidebar-user small {
-      color: #94a3b8;
     }
 
     .main {
@@ -465,17 +343,6 @@
       flex-wrap: wrap;
     }
 
-    /* ADMIN */
-
-    .admin-info {
-      padding: 14px;
-      background: #eff6ff;
-      color: #1e40af;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-
     /* RESPONSIVIDADE */
 
     @media (max-width: 850px) {
@@ -516,11 +383,7 @@
         padding: 10px;
       }
 
-      .sidebar-user {
-        display: none;
-      }
-
-      .topbar {
+        .topbar {
         padding: 0 18px;
         height: 60px;
       }
@@ -541,88 +404,14 @@
         grid-column: auto;
       }
 
-      .auth-card {
-        padding: 25px;
-      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- AUTENTICAÇÃO -->
-  <section id="authScreen">
-    <div class="auth-card">
-
-      <div class="auth-logo">
-        <h1>FinanceFlow</h1>
-        <p>Seu controle financeiro em um só lugar</p>
-      </div>
-
-      <div id="loginBox">
-        <h2>Entrar na conta</h2>
-
-        <div id="loginMessage" class="message"></div>
-
-        <form id="loginForm">
-          <div class="form-group">
-            <label for="loginEmail">E-mail</label>
-            <input id="loginEmail" type="email" required>
-          </div>
-
-          <div class="form-group">
-            <label for="loginPassword">Senha</label>
-            <input id="loginPassword" type="password" required>
-          </div>
-
-          <button class="btn" type="submit" id="loginButton">
-            Entrar
-          </button>
-        </form>
-
-        <div class="auth-switch">
-          Não possui uma conta?
-          <button onclick="showRegister()">Cadastre-se</button>
-        </div>
-      </div>
-
-      <div id="registerBox" class="hidden">
-        <h2>Criar conta</h2>
-
-        <div id="registerMessage" class="message"></div>
-
-        <form id="registerForm">
-          <div class="form-group">
-            <label for="registerName">Nome completo</label>
-            <input id="registerName" type="text" required minlength="2">
-          </div>
-
-          <div class="form-group">
-            <label for="registerEmail">E-mail</label>
-            <input id="registerEmail" type="email" required>
-          </div>
-
-          <div class="form-group">
-            <label for="registerPassword">Senha</label>
-            <input id="registerPassword" type="password" required minlength="6">
-          </div>
-
-          <button class="btn" type="submit" id="registerButton">
-            Criar minha conta
-          </button>
-        </form>
-
-        <div class="auth-switch">
-          Já possui uma conta?
-          <button onclick="showLogin()">Fazer login</button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- APLICAÇÃO -->
-  <section id="appScreen" class="hidden">
+  <section id="appScreen">
     <div class="layout">
 
       <aside class="sidebar">
@@ -642,25 +431,518 @@
           + Nova transação
         </button>
 
-        <div id="adminMenu" class="hidden">
-          <div class="nav-label">Administração</div>
-          <button class="nav-button" onclick="navigate('admin', this)">
-            ⚙ Gerenciar usuários
-          </button>
-        </div>
+        <button class="nav-button" onclick="navigate('categories', this)">
+          ☰ Categorias
+        </button>
 
-        <div class="sidebar-user">
-          <strong id="sidebarName">Usuário</strong>
-          <small id="sidebarRole">Usuário comum</small>
-          <button class="nav-button" style="margin-top:15px" onclick="logout()">
-            ↪ Sair da conta
-          </button>
-        </div>
       </aside>
 
       <main class="main">
 
         <header class="topbar">
           <h2 id="pageTitle">Dashboard</h2>
-          <div class="topbar-user" id="topbarEmail"></div>
         </header>
+
+        <div class="content">
+
+          <!-- DASHBOARD -->
+          <section id="dashboardPage" class="page">
+
+            <div class="welcome">
+              <h2>Olá!</h2>
+              <p>Acompanhe a situação das suas finanças.</p>
+            </div>
+
+            <div class="cards">
+              <div class="stat-card balance">
+                <p>Saldo atual</p>
+                <h3 id="balanceValue">R$ 0,00</h3>
+              </div>
+
+              <div class="stat-card">
+                <p>Receitas</p>
+                <h3 class="income" id="incomeValue">R$ 0,00</h3>
+              </div>
+
+              <div class="stat-card">
+                <p>Despesas</p>
+                <h3 class="expense" id="expenseValue">R$ 0,00</h3>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Últimas transações</h3>
+                <button class="btn btn-secondary btn-small"
+                  onclick="navigate('transactions')">
+                  Ver todas
+                </button>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Descrição</th>
+                      <th>Categoria</th>
+                      <th>Data</th>
+                      <th>Tipo</th>
+                      <th>Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentTransactions"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TRANSAÇÕES -->
+          <section id="transactionsPage" class="page hidden">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Histórico de transações</h3>
+                <button class="btn" onclick="navigate('newTransaction')">
+                  + Nova transação
+                </button>
+              </div>
+
+              <div class="filters" style="margin-bottom:20px">
+                <select id="typeFilter" onchange="renderTransactions()">
+                  <option value="all">Todos os tipos</option>
+                  <option value="income">Receitas</option>
+                  <option value="expense">Despesas</option>
+                </select>
+
+                <input type="text" id="searchFilter"
+                  placeholder="Pesquisar descrição..."
+                  oninput="renderTransactions()">
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Descrição</th>
+                      <th>Categoria</th>
+                      <th>Data</th>
+                      <th>Tipo</th>
+                      <th>Valor</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- NOVA TRANSAÇÃO -->
+          <section id="newTransactionPage" class="page hidden">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 id="transactionFormTitle">Cadastrar transação</h3>
+              </div>
+
+              <div id="transactionMessage" class="message"></div>
+
+              <form id="transactionForm" class="transaction-form">
+
+                <input type="hidden" id="transactionId">
+
+                <div class="form-group">
+                  <label for="description">Descrição</label>
+                  <input type="text" id="description" required maxlength="120">
+                </div>
+
+                <div class="form-group">
+                  <label for="amount">Valor (R$)</label>
+                  <input type="number" id="amount" min="0.01"
+                    step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="transactionType">Tipo</label>
+                  <select id="transactionType" required>
+                    <option value="income">Receita</option>
+                    <option value="expense">Despesa</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="category">Categoria</label>
+                  <select id="category" required>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="transactionDate">Data</label>
+                  <input type="date" id="transactionDate" required>
+                </div>
+
+                <div class="full actions">
+                  <button type="submit" class="btn" id="saveTransactionButton">
+                    Salvar transação
+                  </button>
+
+                  <button type="button" class="btn btn-secondary"
+                    onclick="resetTransactionForm(); navigate('transactions')">
+                    Cancelar
+                  </button>
+                </div>
+
+              </form>
+            </div>
+          </section>
+
+          <!-- CATEGORIAS -->
+          <section id="categoriesPage" class="page hidden">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 id="categoryFormTitle">Nova categoria</h3>
+              </div>
+
+              <div id="categoryMessage" class="message"></div>
+
+              <form id="categoryForm" class="filters">
+                <input type="hidden" id="categoryId">
+                <input type="text" id="categoryName" placeholder="Nome da categoria"
+                  required minlength="2" maxlength="80" style="min-width:260px">
+                <button type="submit" class="btn" id="saveCategoryButton">Salvar</button>
+                <button type="button" class="btn btn-secondary" onclick="resetCategoryForm()">Cancelar</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><h3>Categorias cadastradas</h3></div>
+              <div class="table-wrapper">
+                <table style="min-width:300px">
+                  <thead><tr><th>Nome</th><th>Ações</th></tr></thead>
+                  <tbody id="categoriesTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <script>
+    const API_BASE = "";
+    let transactions = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function money(value) {
+      return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[c]);
+    }
+
+    function showMessage(id, message, type = "error") {
+      const el = $(id);
+      el.textContent = message;
+      el.className = "message " + type;
+    }
+
+    function hideMessage(id) {
+      const el = $(id);
+      el.textContent = "";
+      el.className = "message";
+    }
+
+    function formatDate(date) {
+      if (!date) return "-";
+      const p = String(date).slice(0, 10).split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(date);
+    }
+
+    function today() {
+      const now = new Date();
+      return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    async function api(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      let body = options.body;
+      if (body && typeof body !== "string") {
+        headers["Content-Type"] = "application/json";
+        body = JSON.stringify(body);
+      }
+      const response = await fetch(API_BASE + path, { ...options, headers, body });
+      const text = await response.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Não foi possível concluir a operação.");
+      }
+      return data;
+    }
+
+    function navigate(page, button = null) {
+      document.querySelectorAll(".page").forEach(s => s.classList.add("hidden"));
+      const target = $(page + "Page");
+      if (!target) return;
+      target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-button").forEach(i => i.classList.remove("active"));
+      if (button) {
+        button.classList.add("active");
+      } else {
+        document.querySelectorAll(".nav-button").forEach(i => {
+          if (i.getAttribute("onclick")?.includes(`'${page}'`)) i.classList.add("active");
+        });
+      }
+
+      const titles = { dashboard: "Dashboard", transactions: "Transações", newTransaction: "Nova transação", categories: "Categorias" };
+      $("pageTitle").textContent = titles[page] || "FinanceFlow";
+      if (page === "transactions") renderTransactions();
+      if (page === "categories") renderCategories();
+    }
+
+    async function loadTransactions() {
+      const result = await api("/api/transactions");
+      transactions = result.transactions || [];
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      const type = $("typeFilter").value;
+      const search = $("searchFilter").value.toLowerCase();
+
+      const filtered = transactions.filter(item =>
+        (type === "all" || item.type === type) &&
+        (item.description || "").toLowerCase().includes(search)
+      );
+
+      const html = filtered.map(item => {
+        const isIncome = item.type === "income";
+        return `
+          <tr>
+            <td>${escapeHTML(item.description)}</td>
+            <td>${escapeHTML(item.category || "Outros")}</td>
+            <td>${formatDate(item.transaction_date)}</td>
+            <td><span class="tag ${isIncome ? "tag-income" : "tag-expense"}">${isIncome ? "Receita" : "Despesa"}</span></td>
+            <td class="${isIncome ? "income" : "expense"}">${isIncome ? "+" : "-"} ${money(item.amount)}</td>
+            <td>
+              <div class="actions">
+                <button class="btn btn-secondary btn-small" onclick="editTransaction('${escapeHTML(item.id)}')">Editar</button>
+                <button class="btn btn-danger btn-small" onclick="deleteTransaction('${escapeHTML(item.id)}')">Excluir</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      $("transactionsTable").innerHTML =
+        html || `<tr><td colspan="6" class="empty">Nenhuma transação encontrada.</td></tr>`;
+    }
+
+    function renderRecentTransactions() {
+      const recent = [...transactions]
+        .sort((a, b) => String(b.transaction_date).localeCompare(String(a.transaction_date)))
+        .slice(0, 5);
+
+      $("recentTransactions").innerHTML = recent.map(item => {
+        const isIncome = item.type === "income";
+        return `
+          <tr>
+            <td>${escapeHTML(item.description)}</td>
+            <td>${escapeHTML(item.category || "Outros")}</td>
+            <td>${formatDate(item.transaction_date)}</td>
+            <td><span class="tag ${isIncome ? "tag-income" : "tag-expense"}">${isIncome ? "Receita" : "Despesa"}</span></td>
+            <td class="${isIncome ? "income" : "expense"}">${money(item.amount)}</td>
+          </tr>`;
+      }).join("") || `<tr><td colspan="5" class="empty">Você ainda não possui transações.</td></tr>`;
+    }
+
+    function resetTransactionForm() {
+      $("transactionForm").reset();
+      $("transactionId").value = "";
+      $("transactionDate").value = today();
+      $("transactionFormTitle").textContent = "Cadastrar transação";
+      $("saveTransactionButton").textContent = "Salvar transação";
+      hideMessage("transactionMessage");
+    }
+
+    function editTransaction(id) {
+      const item = transactions.find(t => t.id === id);
+      if (!item) { alert("Transação não encontrada."); return; }
+
+      $("transactionId").value = item.id;
+      $("description").value = item.description || "";
+      $("amount").value = item.amount;
+      $("transactionType").value = item.type;
+      fillCategorySelect(item.category || "Outros");
+      $("transactionDate").value = String(item.transaction_date).slice(0, 10);
+      $("transactionFormTitle").textContent = "Editar transação";
+      $("saveTransactionButton").textContent = "Salvar alterações";
+      hideMessage("transactionMessage");
+      navigate("newTransaction");
+    }
+
+    async function deleteTransaction(id) {
+      if (!confirm("Deseja realmente excluir esta transação?")) return;
+      try {
+        await api(`/api/transactions/${encodeURIComponent(id)}`, { method: "DELETE" });
+        await refreshAll();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    $("transactionForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = $("saveTransactionButton");
+      button.disabled = true;
+      button.textContent = "Salvando...";
+      hideMessage("transactionMessage");
+
+      const id = $("transactionId").value.trim();
+      const payload = {
+        description: $("description").value.trim(),
+        amount: Number($("amount").value),
+        type: $("transactionType").value,
+        category: $("category").value,
+        transaction_date: $("transactionDate").value
+      };
+
+      try {
+        if (id) {
+          await api(`/api/transactions/${encodeURIComponent(id)}`, { method: "PUT", body: payload });
+        } else {
+          await api("/api/transactions", { method: "POST", body: payload });
+        }
+        resetTransactionForm();
+        await refreshAll();
+        navigate("transactions");
+      } catch (error) {
+        showMessage("transactionMessage", error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = id ? "Salvar alterações" : "Salvar transação";
+      }
+    });
+
+    async function loadDashboard() {
+      try {
+        const s = await api("/api/dashboard/summary");
+        $("balanceValue").textContent = money(s.balance);
+        $("incomeValue").textContent = money(s.received);
+        $("expenseValue").textContent = money(s.expenses);
+      } catch {
+        const received = transactions.filter(t => t.type === "income").reduce((a, t) => a + Number(t.amount || 0), 0);
+        const expenses = transactions.filter(t => t.type === "expense").reduce((a, t) => a + Number(t.amount || 0), 0);
+        $("balanceValue").textContent = money(received - expenses);
+        $("incomeValue").textContent = money(received);
+        $("expenseValue").textContent = money(expenses);
+      }
+      renderRecentTransactions();
+    }
+
+
+    /* CATEGORIAS */
+    let categories = [];
+
+    async function loadCategories() {
+      try {
+        const result = await api("/api/categories");
+        categories = result.categories || [];
+      } catch (error) {
+        console.error(error);
+        showMessage("transactionMessage",
+          "Não foi possível carregar as categorias: " + error.message);
+      }
+      renderCategories();
+      fillCategorySelect();
+    }
+
+    function fillCategorySelect(selected) {
+      const select = $("category");
+      const current = selected ?? select.value;
+      const DEFAULTS = ["Salário", "Alimentação", "Moradia", "Transporte",
+        "Educação", "Saúde", "Lazer", "Investimentos", "Outros"];
+      // se a API não trouxe categorias, usa a lista padrão para não travar o formulário
+      const names = categories.length ? categories.map(c => c.name) : [...DEFAULTS];
+      if (current && !names.includes(current)) names.push(current);
+      if (names.length === 0) {
+        select.innerHTML = '<option value="">Cadastre uma categoria</option>';
+        return;
+      }
+      select.innerHTML = names
+        .map(n => `<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("");
+      if (current) select.value = current;
+    }
+
+    function renderCategories() {
+      $("categoriesTable").innerHTML = categories.map(c => `
+        <tr>
+          <td>${escapeHTML(c.name)}</td>
+          <td><div class="actions">
+            <button class="btn btn-secondary btn-small" onclick="editCategory('${escapeHTML(c.id)}')">Editar</button>
+            <button class="btn btn-danger btn-small" onclick="deleteCategory('${escapeHTML(c.id)}')">Excluir</button>
+          </div></td>
+        </tr>`).join("") ||
+        `<tr><td colspan="2" class="empty">Nenhuma categoria cadastrada.</td></tr>`;
+    }
+
+    function resetCategoryForm() {
+      $("categoryForm").reset();
+      $("categoryId").value = "";
+      $("categoryFormTitle").textContent = "Nova categoria";
+      hideMessage("categoryMessage");
+    }
+
+    function editCategory(id) {
+      const c = categories.find(x => x.id === id);
+      if (!c) return;
+      $("categoryId").value = c.id;
+      $("categoryName").value = c.name;
+      $("categoryFormTitle").textContent = "Editar categoria";
+      hideMessage("categoryMessage");
+      $("categoryName").focus();
+    }
+
+    async function deleteCategory(id) {
+      if (!confirm("Deseja realmente excluir esta categoria?")) return;
+      try {
+        await api(`/api/categories/${encodeURIComponent(id)}`, { method: "DELETE" });
+        await loadCategories();
+      } catch (error) {
+        showMessage("categoryMessage", error.message);
+      }
+    }
+
+    $("categoryForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = $("categoryId").value;
+      const body = { name: $("categoryName").value.trim() };
+      try {
+        if (id) {
+          await api(`/api/categories/${encodeURIComponent(id)}`, { method: "PUT", body });
+        } else {
+          await api("/api/categories", { method: "POST", body });
+        }
+        resetCategoryForm();
+        await loadCategories();
+        await refreshAll();
+      } catch (error) {
+        showMessage("categoryMessage", error.message);
+      }
+    });
+
+    async function refreshAll() {
+      if (!categories.length) await loadCategories();
+      await loadTransactions();
+      await loadDashboard();
+    }
+
+    resetTransactionForm();
+    refreshAll().then(() => navigate("dashboard")).catch(e => alert(e.message));
+  </script>
+</body>
+</html>
